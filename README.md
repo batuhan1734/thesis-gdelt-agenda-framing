@@ -39,18 +39,16 @@ the empirical analysis.
   GDELT 2.0 Global Knowledge Graph data. These scripts generate the
   ECON-themed country–month panel dataset used in the analysis.
 
-- **notebooks/**  
+- **[Analysis notebook](DissertationColab%20.ipynb)**  
   Google Colab notebooks containing the main analytical workflow, including
   data preparation, dimensionality reduction, clustering, and panel regression
   analysis.
 
-- **assets/tableau/**  
+- **Screenshot PNG files in the repository root**  
   Static visual outputs exported from Tableau Public and used in the dissertation
   to illustrate descriptive trends and comparative patterns.
 
-- **data/**  
-  Documentation related to data access and availability. Raw data is not
-  distributed through this repository.
+Raw data is available through the BigQuery source below.
 
 ---
 
@@ -85,10 +83,10 @@ To reproduce the analytical workflow at a high level:
 
 1. Execute the SQL scripts in the `sql/` directory within Google BigQuery to
    construct the analytical dataset.
-2. Run the notebooks in the `notebooks/` directory using Google Colab or a
+2. Run the notebooks in the repository root using Google Colab or a
    compatible Python environment.
 3. Descriptive visualizations used in the dissertation are provided as static
-   outputs under `assets/tableau/`.
+   outputs in the repository root.
 
 ---
 
@@ -104,3 +102,7 @@ to document the analytical process and enhance research transparency.
 
 If referencing this repository, please cite it as an appendix to the associated
 dissertation.
+
+## Country attribution sensitivity
+
+The published panel assigns each record to the first matching country in SQL priority order. Mentions identify locations discussed in coverage. One article can mention multiple countries and contribute to multiple themes. Run [the attribution check](sql/02_country_sensitivity.sql) to compare first-match and fractional attribution by month. The latter divides one record equally among its matched countries. Set the date range before running in BigQuery.
